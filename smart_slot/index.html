@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Slot Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background">
+        <div class="machine-container">
+            
+            <!-- 上部フレーム・ランプ -->
+            <div class="top-frame">
+                <div class="lamp left-lamp"></div>
+                <div class="center-logo">SMART SLOT</div>
+                <div class="lamp right-lamp"></div>
+            </div>
+
+            <!-- 上部大型液晶 -->
+            <div class="top-screen">
+                <div class="game-info-overlay">
+                    <div class="info-box state-box" id="stateDisplay">NORMAL</div>
+                    <div class="info-box game-count-box"><span id="gameCountDisplay">0</span> G</div>
+                </div>
+                <!-- 押し順ナビ表示 -->
+                <div class="navi-display" id="naviDisplay"></div>
+                
+                <div class="screen-content">
+                    <h1>INSERT MEDAL</h1>
+                    <p class="subtitle">PRESS MAX BET TO START</p>
+                </div>
+            </div>
+
+            <!-- 中段リールエリア -->
+            <div class="middle-section">
+                <div class="side-panel left-panel">
+                    <div class="mini-display">MODE<br><span class="highlight">NORMAL</span></div>
+                </div>
+                
+                <div class="reels-container">
+                    <div class="reel-frame">
+                        <div class="reel" id="reel1">
+                            <div class="reel-window"><div class="reel-strip" id="strip1"></div></div>
+                        </div>
+                    </div>
+                    <div class="reel-frame">
+                        <div class="reel" id="reel2">
+                            <div class="reel-window"><div class="reel-strip" id="strip2"></div></div>
+                        </div>
+                    </div>
+                    <div class="reel-frame">
+                        <div class="reel" id="reel3">
+                            <div class="reel-window"><div class="reel-strip" id="strip3"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="side-panel right-panel">
+                    <div class="mini-display">CHANCE<br>---</div>
+                </div>
+            </div>
+
+            <!-- コントロールパネル -->
+            <div class="control-panel">
+                <div class="digital-displays">
+                    <div class="segment-display">
+                        <span class="label">CREDIT</span>
+                        <span class="value" id="creditDisplay">50</span>
+                    </div>
+                    <div class="segment-display">
+                        <span class="label">PAY</span>
+                        <span class="value" id="payDisplay">0</span>
+                    </div>
+                </div>
+
+                <div class="controls-row">
+                    <div class="control-left">
+                        <button class="lever" id="leverBtn"></button>
+                    </div>
+                    
+                    <div class="control-center">
+                        <button class="stop-button" id="stop1" disabled></button>
+                        <button class="stop-button" id="stop2" disabled></button>
+                        <button class="stop-button" id="stop3" disabled></button>
+                    </div>
+                    
+                    <div class="control-right">
+                        <button class="max-bet-btn" id="maxBetBtn">MAX BET</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
