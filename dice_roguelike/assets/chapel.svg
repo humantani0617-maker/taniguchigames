@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-label="burned chapel">
+  <rect width="1200" height="650" fill="#0c0b0d"/>
+  <path d="M0 454 L220 390 L430 456 L670 372 L940 450 L1200 390 L1200 650 L0 650 Z" fill="#1d1714"/>
+  <rect x="360" y="160" width="480" height="350" fill="#151210"/>
+  <path d="M310 170 L600 38 L890 170 Z" fill="#211812"/>
+  <path d="M560 510 V278 Q600 215 640 278 V510 Z" fill="#060606"/>
+  <rect x="432" y="245" width="58" height="105" fill="#8d6434" opacity=".55"/>
+  <rect x="710" y="245" width="58" height="105" fill="#8d6434" opacity=".5"/>
+  <path d="M592 108 H608 V204 H678 V220 H608 V340 H592 V220 H522 V204 H592 Z" fill="#5f4a31"/>
+  <path d="M160 600 Q410 492 610 574 T1040 545" fill="none" stroke="#493920" stroke-width="16" opacity=".55"/>
+  <g fill="#c58435" opacity=".45">
+    <circle cx="220" cy="480" r="8"/>
+    <circle cx="255" cy="505" r="5"/>
+    <circle cx="940" cy="475" r="9"/>
+    <circle cx="890" cy="525" r="6"/>
+  </g>
+  <rect width="1200" height="650" fill="none" stroke="#5f4422" stroke-width="16"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 420" role="img" aria-label="cursed knight">
+  <path d="M128 34 L174 76 L158 134 H98 L82 76 Z" fill="#272523" stroke="#8c6a36" stroke-width="6"/>
+  <path d="M92 136 H166 L188 302 H70 Z" fill="#2d2a26" stroke="#8c6a36" stroke-width="6"/>
+  <path d="M84 166 L42 286" stroke="#77634b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M176 166 L218 286" stroke="#77634b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M96 300 L78 404" stroke="#4a443d" stroke-width="22" stroke-linecap="round"/>
+  <path d="M158 300 L180 404" stroke="#4a443d" stroke-width="22" stroke-linecap="round"/>
+  <path d="M101 88 H155" stroke="#d09d47" stroke-width="8"/>
+  <path d="M105 114 H151" stroke="#0b0908" stroke-width="12"/>
+  <path d="M130 140 V290" stroke="#171411" stroke-width="8" opacity=".75"/>
+  <path d="M218 142 L235 390" stroke="#b9b0a2" stroke-width="9"/>
+  <path d="M206 154 L248 154" stroke="#b9b0a2" stroke-width="7"/>
+  <circle cx="128" cy="82" r="7" fill="#d2a247"/>
+</svg>

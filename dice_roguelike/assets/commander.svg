@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 450" role="img" aria-label="knight commander">
+  <path d="M160 24 L224 72 L202 145 H118 L96 72 Z" fill="#22201e" stroke="#b28a43" stroke-width="8"/>
+  <path d="M102 146 H218 L250 330 H70 Z" fill="#25221f" stroke="#b28a43" stroke-width="8"/>
+  <path d="M92 180 L36 330" stroke="#6d5a41" stroke-width="24" stroke-linecap="round"/>
+  <path d="M228 180 L284 330" stroke="#6d5a41" stroke-width="24" stroke-linecap="round"/>
+  <path d="M116 326 L92 432" stroke="#403b35" stroke-width="28" stroke-linecap="round"/>
+  <path d="M204 326 L230 432" stroke="#403b35" stroke-width="28" stroke-linecap="round"/>
+  <path d="M125 88 H196" stroke="#e2b75e" stroke-width="9"/>
+  <path d="M126 120 H194" stroke="#050504" stroke-width="15"/>
+  <path d="M160 148 V322" stroke="#0f0d0b" stroke-width="10" opacity=".75"/>
+  <path d="M282 75 L292 420" stroke="#c5bda9" stroke-width="10"/>
+  <path d="M258 90 L314 90" stroke="#c5bda9" stroke-width="8"/>
+  <path d="M136 42 L160 5 L184 42" fill="#b28a43"/>
+  <circle cx="160" cy="82" r="9" fill="#e1b95f"/>
+</svg>

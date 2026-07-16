@@ -1,0 +1,527 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Oswald:wght@500;700&display=swap');
+
+:root {
+    --machine-bg: #0a1014;
+    --frame-color: linear-gradient(135deg, #c89b3c, #785a28, #322814);
+    --screen-bg: #050505;
+    --reel-bg: #e6e6e6;
+    --accent-color: #c89b3c;
+    --neon-blue: #0ac8b9;
+    --neon-red: #ff3366;
+    --glass-bg: rgba(10, 16, 20, 0.8);
+    --button-red: radial-gradient(circle at 30% 30%, #ff3366, #990033);
+    --button-dark: radial-gradient(circle at 30% 30%, #4a1525, #220011);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0d0d0d;
+    font-family: 'Oswald', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+.app-background {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #2a1100 0%, #000 70%);
+}
+
+.machine-container {
+    width: 460px;
+    min-height: 880px;
+    background: var(--machine-bg);
+    border-radius: 20px 20px 10px 10px;
+    box-shadow: 
+        0 0 50px rgba(10, 200, 185, 0.2),
+        inset 0 0 20px rgba(0,0,0,0.8),
+        0 20px 40px rgba(0,0,0,0.9);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border: 4px solid #c89b3c;
+}
+
+/* 上部フレーム・ランプ */
+.top-frame {
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background: linear-gradient(to right, #050a0f, #102030, #050a0f);
+    border-radius: 10px 10px 0 0;
+    border-bottom: 2px solid #785a28;
+}
+
+.center-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-color);
+    letter-spacing: 2px;
+}
+
+.lamp {
+    width: 40px;
+    height: 15px;
+    border-radius: 10px;
+    background: #333;
+    box-shadow: inset 0 0 5px #000;
+}
+
+.lamp.active {
+    background: var(--neon-red);
+    box-shadow: 0 0 15px var(--neon-red), inset 0 0 5px #fff;
+}
+
+/* 上部大型液晶 */
+.top-screen {
+    height: 340px; /* Increased to accommodate video and large navi */
+    margin: 5px 0;
+    background: var(--screen-bg);
+    border: 6px solid #111;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 0 15px rgba(0,0,0,0.8) inset,
+        0 0 10px var(--accent-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-info-overlay {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.info-box {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid var(--neon-blue);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 5px var(--neon-blue);
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+
+.state-box { color: var(--neon-blue); }
+.state-cz { color: var(--accent-color); border-color: var(--accent-color); text-shadow: 0 0 5px var(--accent-color); }
+.state-at { color: var(--neon-red); border-color: var(--neon-red); text-shadow: 0 0 5px var(--neon-red); }
+
+/* 押し順ナビ表示 */
+.navi-display {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.navi-num {
+    font-size: 8rem;
+    font-weight: 900;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--accent-color);
+    text-shadow: 0 0 30px var(--accent-color), 0 0 60px var(--accent-color);
+    animation: navi-pulse 0.5s infinite alternate;
+}
+
+.navi-num.active {
+    color: #fff;
+    text-shadow: 0 0 40px #fff;
+}
+
+@keyframes navi-pulse {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.1); opacity: 1; }
+}
+
+
+.top-screen::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.5) 100%);
+    pointer-events: none;
+}
+
+.screen-content {
+    text-align: center;
+    z-index: 1;
+}
+
+.screen-content h1 {
+    font-size: 3rem;
+    color: var(--accent-color);
+    text-shadow: 0 0 20px var(--accent-color), 2px 2px 0px #000;
+    margin-bottom: 10px;
+    font-weight: 900;
+    transform: skew(-10deg);
+}
+
+.screen-content .subtitle {
+    font-size: 1.2rem;
+    color: #fff;
+    text-shadow: 0 0 10px #fff;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* 中段リールエリア */
+.middle-section {
+    height: 320px; /* Increased from 120px to 320px */
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+    background: #0a0a0a;
+    padding: 5px;
+    border-radius: 5px;
+    border: 2px solid #222;
+}
+
+.side-panel {
+    width: 60px;
+    background: var(--glass-bg);
+    border: 1px solid #333;
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.mini-display {
+    font-size: 0.7rem;
+    color: #888;
+}
+
+.mini-display .highlight {
+    color: var(--neon-blue);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.reels-container {
+    width: 290px;
+    height: 300px; /* Exactly 3 symbols high (100px * 3) */
+    display: flex;
+    justify-content: space-between;
+    background: #000;
+    border-radius: 5px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,1);
+    position: relative;
+    outline: 4px solid #111; /* Use outline instead of border to preserve exact 300px internal height */
+}
+
+/* Payline Guides */
+.reels-container::before {
+    content: '';
+    position: absolute;
+    top: 100px; left: 0; right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 10;
+    pointer-events: none;
+}
+.reels-container::after {
+    content: '';
+    position: absolute;
+    top: 200px; left: 0; right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.reel-frame {
+    width: 33%;
+    height: 100%;
+    background: #111;
+    border-right: 2px solid #222;
+    border-left: 2px solid #222;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.reel-frame::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.8) 100%);
+    pointer-events: none;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+.reel {
+    width: 100%;
+    height: 100%;
+    background: var(--reel-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.reel-window {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.reel-strip {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.symbol {
+    width: 100%;
+    height: 100px; /* 1マスの高さ */
+    min-height: 100px;
+    max-height: 100px;
+    flex-shrink: 0; /* フレックスコンテナ内で縮むのを完全に防ぐ */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: 900;
+    box-sizing: border-box;
+    background: #fff;
+    margin: 0;
+    padding: 0;
+    background-size: 70%; /* 画像のデフォルト余白 */
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 各図柄のスタイル */
+.sym-red7 { color: #ff0000; text-shadow: 2px 2px 4px rgba(255,0,0,0.5); font-size: 3.5rem; }
+.sym-blue7 { color: #0044ff; text-shadow: 2px 2px 4px rgba(0,68,255,0.5); font-size: 3.5rem; }
+.sym-bell { 
+    background-image: url('assets/mikael.png'); /* ミカエルの祝福画像を設定 */
+    color: transparent; 
+}
+
+/* 青い丸（リプレイ） */
+.sym-replay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.sym-replay::before {
+    content: 'REPLAY';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 45px;
+    border-radius: 22.5px;
+    background: radial-gradient(ellipse at 30% 30%, #00ffff, #0055ff);
+    box-shadow: 0 0 10px #00ffff, inset 0 0 10px rgba(255,255,255,0.8);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000;
+    letter-spacing: 1px;
+}
+
+.sym-cherry { 
+    background-image: url('assets/potion.png'); /* 体力ポーション画像を設定 */
+    color: transparent; 
+}
+.sym-watermelon { 
+    background-image: url('assets/ward.png'); /* コントロールワード画像を設定 */
+    color: transparent; 
+}
+.sym-bar { 
+    background-image: url('assets/bar.png'); /* ドラゴンなどのBAR画像を設定 */
+    background-color: #222; /* 画像がない時の背景 */
+    background-size: contain;
+    background-origin: content-box;
+    padding: 5px;
+    color: transparent; 
+    border: 2px solid #fff;
+    border-radius: 5px;
+    height: 50px; /* 長方形（横長）のバランスにする */
+    width: 90%;
+}
+
+/* コントロールパネル */
+.control-panel {
+    height: 120px;
+    background: linear-gradient(to bottom, #2a2a2a, #111);
+    border-radius: 8px;
+    margin: 5px 0;
+    padding: 10px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.8), inset 0 2px 2px rgba(255,255,255,0.1);
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.digital-displays {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.segment-display {
+    background: #000;
+    border: 2px solid #333;
+    border-radius: 3px;
+    padding: 2px 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.8);
+}
+
+.segment-display .label {
+    font-size: 0.6rem;
+    color: #888;
+}
+
+.segment-display .value {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    color: var(--neon-red);
+    text-shadow: 0 0 5px var(--neon-red);
+    min-width: 40px;
+    text-align: right;
+}
+
+.controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 10px;
+}
+
+.control-left {
+    width: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+.lever {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #444, #111);
+    border: 3px solid #000;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5), inset 0 2px 5px rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.lever:active {
+    transform: translateY(5px);
+}
+
+.control-center {
+    display: flex;
+    gap: 15px;
+    background: rgba(0,0,0,0.3);
+    padding: 10px 15px;
+    border-radius: 20px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+.stop-button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--button-red);
+    border: none;
+    box-shadow: 
+        0 5px 0 #660000,
+        0 5px 10px rgba(0,0,0,0.8),
+        inset 0 2px 5px rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.1s;
+    outline: none;
+}
+
+.stop-button:disabled {
+    background: var(--button-dark);
+    box-shadow: 0 2px 0 #111, 0 2px 5px rgba(0,0,0,0.5);
+    transform: translateY(3px);
+    cursor: not-allowed;
+}
+
+.stop-button:not(:disabled):active {
+    box-shadow: 0 2px 0 #660000, 0 2px 5px rgba(0,0,0,0.8);
+    transform: translateY(3px);
+}
+
+.control-right {
+    width: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+.max-bet-btn {
+    width: 50px;
+    height: 35px;
+    border-radius: 5px;
+    background: linear-gradient(to bottom, #444, #222);
+    border: 1px solid #111;
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #111, 0 3px 5px rgba(0,0,0,0.5);
+    transition: all 0.1s;
+}
+
+.max-bet-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 #111;
+}
+
+/* 最下部（余白調整） */
+.base-section-dummy {
+    height: 10px;
+}

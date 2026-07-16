@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>滅びた王国のダイス</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="滅びた王国のダイス">
+      <header class="top-bar">
+        <section class="hp-panel" aria-label="プレイヤーHP">
+          <div class="heart">◆</div>
+          <div>
+            <div class="stat-label">HP <span id="hpText">20/20</span></div>
+            <div class="hp-track">
+              <div id="hpFill" class="hp-fill"></div>
+              <div id="hpCurseFill" class="hp-curse-fill"></div>
+            </div>
+            <div id="playerStatus" class="status-line" aria-live="polite"></div>
+          </div>
+        </section>
+        <section class="top-status" aria-label="所持情報">
+          <div id="itemSlots" class="item-slots" aria-label="消費アイテム枠"></div>
+          <button id="equipmentButton" class="top-button" type="button">装備 <span id="equipmentName">銅の剣</span></button>
+          <button id="restartButton" class="top-button" type="button">再開</button>
+        </section>
+      </header>
+
+      <section class="main-stage">
+        <aside id="combatPanel" class="combat-panel" aria-label="戦闘操作">
+          <div class="panel-title">行動順</div>
+          <div class="battle-control-stack" aria-label="戦闘操作">
+            <button id="battleRollButton" class="battle-icon-button roll" type="button" aria-label="賽を振る">
+              <span class="battle-button-icon" aria-hidden="true"></span>
+            </button>
+            <button id="battleCombatButton" class="battle-icon-button combat" type="button" aria-label="交戦">
+              <span class="battle-button-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div id="battleDiceStatus" class="battle-dice-status" aria-live="polite">
+            <span>出目</span>
+            <strong>-</strong>
+            <small>残り -</small>
+          </div>
+          <ol id="actionQueue" class="action-queue"></ol>
+          <button id="clearQueueButton" class="wide-button" type="button">スロットをクリア</button>
+          <button id="combatButton" class="primary-button" type="button">COMBAT</button>
+        </aside>
+
+        <section class="scene-frame">
+          <div id="sceneBackdrop" class="scene-backdrop ruins">
+            <div id="playerActor" class="player-actor" aria-label="プレイヤー" hidden>
+              <div class="player-token" aria-hidden="true"></div>
+              <div class="field-hp">
+                <span>PLAYER</span>
+                <div class="field-hp-track"><div id="playerFieldHpFill" class="field-hp-fill player"></div></div>
+                <small id="playerFieldHpText">HP 0/0</small>
+              </div>
+            </div>
+            <div id="playerInfo" class="player-info" hidden>
+              <strong>探索者</strong>
+              <div class="player-hp-row">
+                <span id="playerInfoHpText">HP 0/0</span>
+                <div class="field-hp-track"><div id="playerInfoHpFill" class="field-hp-fill player"></div></div>
+              </div>
+              <div id="playerInfoStatus" class="player-status-row"></div>
+            </div>
+            <img id="enemyArt" class="enemy-art" src="" alt="" />
+            <div id="battleActionOverlay" class="battle-action-overlay" hidden></div>
+            <div id="battleDamageLayer" class="battle-damage-layer" aria-hidden="true"></div>
+            <div id="enemyInfo" class="enemy-info"></div>
+            <div id="floatingNotice" class="floating-notice"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="bottom-area">
+        <aside id="dicePanel" class="dice-panel" aria-label="ダイス">
+          <div class="dice-row">
+            <div class="die" id="dieFace">?</div>
+            <div>
+              <div class="small-label">残り出目</div>
+              <div id="diceRemain" class="dice-remain">0</div>
+            </div>
+          </div>
+          <button id="rollButton" class="primary-button" type="button">ROLL</button>
+        </aside>
+
+        <section class="text-panel">
+          <div class="speaker" id="speakerName">探検家</div>
+          <button id="menuConfigButton" class="menu-config-button" type="button" hidden>CONFIG</button>
+          <p id="storyText"></p>
+          <div id="choiceArea" class="choice-area"></div>
+          <div id="commandArea" class="command-area"></div>
+          <div class="text-tools">
+            <button id="detailLogButton" class="detail-log-button" type="button">詳細ログ</button>
+          </div>
+          <div id="detailLogPanel" class="detail-log-panel" hidden>
+            <div class="detail-log-header">
+              <span>詳細ログ</span>
+              <button id="detailLogCloseButton" class="detail-log-close" type="button">閉じる</button>
+            </div>
+            <div id="detailLogFilters" class="detail-log-filters" aria-label="詳細ログカテゴリ"></div>
+            <pre id="detailLogContent"></pre>
+          </div>
+          <div id="logArea" class="log-area" aria-live="polite"></div>
+        </section>
+
+        <aside id="runInfoPanel" class="run-info-panel" aria-label="探索者情報" hidden>
+          <div class="run-info-header">
+            <span>探索者情報</span>
+            <button id="runInfoCloseButton" class="run-info-close" type="button">閉じる</button>
+          </div>
+          <div id="runInfoContent" class="run-info-content"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="src/data/config.js"></script>
+    <script src="src/data/assets.js"></script>
+    <script src="src/data/items.js"></script>
+    <script src="src/data/actions.js"></script>
+    <script src="src/data/progression.js"></script>
+    <script src="src/data/upgrades.js"></script>
+    <script src="src/data/statuses.js"></script>
+    <script src="src/data/enemies.js"></script>
+    <script src="src/data/equipment.js"></script>
+    <script src="src/data/scenes.js"></script>
+    <script src="src/data/layout.js"></script>
+    <script src="src/game.js"></script>
+  </body>
+</html>

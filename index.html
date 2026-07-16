@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Lobby | My HTML Games</title>
+    <meta name="description" content="自作HTMLゲームの一覧ページです。">
+    <link rel="stylesheet" href="lobby.css">
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header>
+        <h1>Game Lobby</h1>
+        <p class="subtitle">Select a world and start playing</p>
+    </header>
+
+    <main class="container">
+        <div class="game-grid" id="gameGrid">
+            <!-- Smart Slot -->
+            <a href="smart_slot/index.html" class="game-card">
+                <div class="card-badge">HOT</div>
+                <div class="card-image">
+                    <img src="assets/smart_slot.png" alt="Smart Slot">
+                </div>
+                <div class="card-content">
+                    <h2>Smart Slot</h2>
+                    <p>次世代のスマートスロット体験。エピックな演出と興奮を手のひらに。</p>
+                </div>
+            </a>
+
+            <!-- Pachinko -->
+            <a href="pachinko/index.html" class="game-card">
+                <div class="card-badge">NEW</div>
+                <div class="card-image">
+                    <img src="assets/pachinko.png" alt="Pachinko">
+                </div>
+                <div class="card-content">
+                    <h2>Pachinko</h2>
+                    <p>伝統と革新の融合。リアルな物理演算による極上のパチンコ体験。</p>
+                </div>
+            </a>
+
+            <!-- Invader -->
+            <a href="invader/index.html" class="game-card">
+                <div class="card-image">
+                    <img src="assets/invader.png" alt="Invader">
+                </div>
+                <div class="card-content">
+                    <h2>Invader</h2>
+                    <p>宇宙の侵略者から地球を守れ！懐かしくも新しい、王道アーケードシューティング。</p>
+                </div>
+            </a>
+
+            <!-- Tetris -->
+            <a href="tetris/index.html" class="game-card">
+                <div class="card-image tetris-bg">
+                    <span>🧊</span>
+                </div>
+                <div class="card-content">
+                    <h2>Tetris</h2>
+                    <p>時代を超えて愛されるパズル。完璧なラインを目指して、ハイスコアを更新せよ。</p>
+                </div>
+            </a>
+            <!-- Dice Roguelike -->
+            <a href="dice_roguelike/index.html" class="game-card">
+                <div class="card-badge">NEW</div>
+                <div class="card-image dice-bg">
+                    <span>DICE</span>
+                </div>
+                <div class="card-content">
+                    <h2>Dice Roguelike</h2>
+                    <p>Dark fantasy dice roguelike RPG prototype.</p>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Game Lobby - Built with Passion</p>
+    </footer>
+
+    <script src="lobby.js"></script>
+</body>
+</html>

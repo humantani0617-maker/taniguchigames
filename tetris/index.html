@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tetris VS AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <h1 class="title">TETRIS VS AI</h1>
+        
+        <div class="game-container">
+            <!-- Player Area -->
+            <div class="player-area">
+                <h2 class="player-title">PLAYER</h2>
+                <div class="board-layout">
+                    <div class="side-panel left-side">
+                        <div class="info-box">
+                            <h3>HOLD</h3>
+                            <canvas id="p1-hold" width="90" height="90"></canvas>
+                        </div>
+                        <div class="info-box stats-box">
+                            <div class="stat"><h3>SCORE</h3><p id="p1-score">0</p></div>
+                            <div class="stat"><h3>LINES</h3><p id="p1-lines">0</p></div>
+                            <div class="stat"><h3>INCOMING</h3><p id="p1-garbage" style="color: #ff0044;">0</p></div>
+                        </div>
+                    </div>
+                    
+                    <div class="canvas-container">
+                        <canvas id="p1-canvas" width="240" height="480"></canvas>
+                        <div id="p1-game-over" class="overlay hidden">
+                            <h2>LOSE</h2>
+                            <p style="font-size:1rem; color:#fff; margin-top:10px;">Click RESTART</p>
+                        </div>
+                        <div id="p1-win" class="overlay win-overlay hidden">
+                            <h2>WIN!</h2>
+                            <p style="font-size:1rem; color:#fff; margin-top:10px;">Click RESTART</p>
+                        </div>
+                    </div>
+                    
+                    <div class="side-panel right-side">
+                        <div class="info-box">
+                            <h3>NEXT</h3>
+                            <canvas id="p1-next" width="90" height="90"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Controls -->
+            <div class="center-controls">
+                <div class="panel control-panel">
+                    <div class="ai-settings">
+                        <h3>AI LEVEL</h3>
+                        <div class="custom-select">
+                            <select id="ai-level">
+                                <option value="1">Lv.1 Beginner</option>
+                                <option value="2">Lv.2 Easy</option>
+                                <option value="3" selected>Lv.3 Normal</option>
+                                <option value="4">Lv.4 Hard</option>
+                                <option value="5">Lv.5 Expert</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="start-btn" class="btn primary-btn">START BATTLE</button>
+                    <button id="resume-btn" class="btn hidden">RESUME</button>
+                    
+                    <div class="controls-info">
+                        <h3>CONTROLS</h3>
+                        <p><span class="key">←</span> <span class="key">→</span> Move</p>
+                        <p><span class="key">↑</span> Rotate</p>
+                        <p><span class="key">↓</span> Soft Drop</p>
+                        <p><span class="key">Space</span> Hard Drop</p>
+                        <p><span class="key">Shift</span> Hold</p>
+                        <p><span class="key">P</span> Pause</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CPU Area -->
+            <div class="player-area">
+                <h2 class="player-title">CPU</h2>
+                <div class="board-layout">
+                    <div class="side-panel left-side">
+                        <div class="info-box">
+                            <h3>HOLD</h3>
+                            <canvas id="p2-hold" width="90" height="90"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="canvas-container">
+                        <canvas id="p2-canvas" width="240" height="480"></canvas>
+                        <div id="p2-game-over" class="overlay hidden">
+                            <h2>LOSE</h2>
+                            <p style="font-size:1rem; color:#fff; margin-top:10px;">Click RESTART</p>
+                        </div>
+                        <div id="p2-win" class="overlay win-overlay hidden">
+                            <h2>WIN!</h2>
+                            <p style="font-size:1rem; color:#fff; margin-top:10px;">Click RESTART</p>
+                        </div>
+                    </div>
+                    
+                    <div class="side-panel right-side">
+                        <div class="info-box">
+                            <h3>NEXT</h3>
+                            <canvas id="p2-next" width="90" height="90"></canvas>
+                        </div>
+                        <div class="info-box stats-box">
+                            <div class="stat"><h3>SCORE</h3><p id="p2-score">0</p></div>
+                            <div class="stat"><h3>LINES</h3><p id="p2-lines">0</p></div>
+                            <div class="stat"><h3>INCOMING</h3><p id="p2-garbage" style="color: #ff0044;">0</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Global Overlay -->
+        <div id="global-pause" class="global-overlay hidden">
+            <h1>PAUSED</h1>
+        </div>
+    </div>
+    
+    <script src="tetris.js"></script>
+</body>
+</html>

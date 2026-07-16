@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-label="ruined kingdom gate">
+  <rect width="1200" height="650" fill="#11100f"/>
+  <rect y="430" width="1200" height="220" fill="#181512"/>
+  <path d="M0 454 L220 386 L430 440 L635 382 L850 432 L1200 370 L1200 650 L0 650 Z" fill="#211b15"/>
+  <path d="M70 410 L160 160 L250 410 Z" fill="#191715"/>
+  <path d="M108 410 L160 250 L212 410 Z" fill="#0d0c0b"/>
+  <path d="M915 410 L1040 128 L1160 410 Z" fill="#171513"/>
+  <path d="M960 410 L1040 235 L1118 410 Z" fill="#0c0b0a"/>
+  <rect x="460" y="170" width="280" height="290" fill="#151411"/>
+  <path d="M430 175 L600 55 L770 175 Z" fill="#201914"/>
+  <path d="M548 460 V285 Q600 226 652 285 V460 Z" fill="#070707"/>
+  <rect x="505" y="232" width="42" height="72" fill="#d29b3c" opacity=".55"/>
+  <rect x="654" y="232" width="42" height="72" fill="#d29b3c" opacity=".45"/>
+  <path d="M0 520 Q210 472 390 536 T820 522 T1200 510 V650 H0 Z" fill="#282119"/>
+  <g stroke="#675130" stroke-width="5" opacity=".45">
+    <path d="M120 505 L340 535"/>
+    <path d="M385 512 L610 555"/>
+    <path d="M680 520 L910 548"/>
+    <path d="M160 580 L1040 585"/>
+  </g>
+  <circle cx="845" cy="132" r="58" fill="#b8c8d7" opacity=".18"/>
+  <rect width="1200" height="650" fill="none" stroke="#5f4422" stroke-width="16"/>
+</svg>
